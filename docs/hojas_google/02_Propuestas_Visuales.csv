@@ -1,0 +1,4 @@
+Propuesta,Nombre,Vibra y Referencias,Ventajas en 8 GB RAM,Cómo se logra en Godot 4,Dificultad de Arte (1-5)
+A,Midnight Neon (Callejero Nocturno),"NFS Underground / Tokyo Xtreme Racer. Noche morada, neones en edificios y bajos del auto","Las luces emisivas (emission) hacen que modelos simples se vean espectaculares sin texturas pesadas","WorldEnvironment oscuro + materiales con Emission + Glow ligero",2
+B,Sunset Arcade (Estilizado / Low-Poly),"Inertial Drift / Art of Rally. Atardecer naranja/rosa, colores vibrantes y formas limpias","Corre a 60 FPS sobrados y es el estilo más rápido de modelar entre 2 personas","ProceduralSkyMaterial cálido + colores planos con Roughness ajustado",1
+C,Cel-Shaded (Estilo Anime / Cómic),"Auto Modellista / Initial D. Colores planos con bordes negros y líneas de velocidad","Consume poquísima VRAM y destaca visualmente frente a otros juegos indies","Shader de Toon/Outline en materiales de autos y edificios",3

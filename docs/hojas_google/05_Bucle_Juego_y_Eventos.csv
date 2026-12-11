@@ -1,0 +1,8 @@
+Tipo de Evento / Sistema,Estado,Descripción,Recompensa sugerida,Prioridad
+Bucle Principal,Por hacer,"Explorar mundo -> Entrar a evento -> Ganar $ y REP -> Mejorar en Taller -> Desbloquear autos/jefes",Progresión continua,Alta
+Sistema de Checkpoints,Por hacer,"Aros de luz en el mapa con cronómetro, vueltas y meta",Dinero ($) según posición/tiempo,Alta
+Zona de Drift,Por hacer,"Detectar ángulo de derrape + velocidad para sumar puntos en tiempo real",Dinero ($) + REP por combo,Alta
+Radar de Velocidad (Speed Trap),Por hacer,"Arco en autopista que registra la velocidad máxima al cruzarlo",Bono de $ por superar récord,Media
+Carrera Circuito / Sprint,Por hacer,"Competir contra 3-5 rivales IA siguiendo rutas (Path3D)",Premio mayor ($) + REP,Media
+Duelo de Jefe (1v1),Por hacer,"Retar al líder de cada distrito al alcanzar la REP necesaria",Auto del jefe o pieza única,Baja (Fase 3)
+Tráfico IA,Por hacer,"Autos civiles circulando por carriles para esquivar en ciudad y autopista",Inmersión de mundo vivo,Media

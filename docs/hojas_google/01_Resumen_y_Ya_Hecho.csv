@@ -1,0 +1,13 @@
+Sección,Elemento,Estado,Archivo / Ubicación,Descripción detallada
+Hardware del Equipo,Laptop HP 15z-ef2xxx,Verificado,Sistema Windows,"AMD Ryzen 5 5500U, 8 GB RAM (7.33 GB usable), Gráficos integrados AMD Radeon (496 MB), ~145 GB libres"
+Motor Elegido,Godot 4.3+ (Renderizador Mobile),Configurado,project.godot,"Ligero (~150 MB), bajo consumo de RAM, $0 en licencias y regalías, ideal para 8 GB RAM"
+Auto Base 3D,VehicleBody3D + 4 Ruedas + Cámara,Hecho,scenes/cars/car_base.tscn,"Chasis deportivo, luces emisivas, 2 alerones modulares (Lip y GT Wing), cámara de seguimiento suave"
+Físicas del Auto,Conducción + Derrape + Nitro + Reset,Hecho,scripts/car/car_controller.gd,"WASD conducir, Espacio derrape (baja agarre trasero), Shift Nitro con recarga, R reiniciar auto"
+Taller de Tuning,Interfaz en vivo (Tecla G),Hecho,scenes/ui/garage_ui.tscn,"Permite cambiar Pintura, Rines, Alerón, Motor (Nv 1-3), Nitro (Nv 1-3) y Llantas Drift en tiempo real"
+Guardado de Datos,Persistencia de Tuning,Hecho,scripts/garage/car_tuning_data.gd,"Guarda automáticamente la configuración del auto en user://car_tuning.tres"
+Mundo Abierto,World Streaming por distancia,Hecho,scripts/world/world_manager.gd,"Carga y descarga zonas automáticamente según la distancia del auto para ahorrar RAM"
+Zona 1,Centro Urbano (Downtown),Hecho,scenes/world/zones/zone_downtown.tscn,"Plaza/avenidas de 220x220m, 4 edificios con tiras de neón y rampa de acrobacias"
+Zona 2,Autopista Sur,Hecho,scenes/world/zones/zone_highway.tscn,"Recta de 300m conectada al Centro, guardarraíles y rampa de salto"
+HUD en Pantalla,Velocímetro + Nitro + Zona actual,Hecho,scenes/ui/hud.tscn,"Muestra km/h, barra de Nitro, nombre del distrito actual y guía rápida de controles"
+Control de Versiones,Repositorio Git inicializado,Hecho,.gitignore,"Configurado para ignorar .godot/ y archivos temporales para trabajar entre 2 personas"
+Documentación,Guía rápida y Plan Maestro,Hecho,README.md y docs/GDD_Mundo_Abierto.md,"Instrucciones de instalación de Godot 4 ($0), controles y hoja de ruta del proyecto"

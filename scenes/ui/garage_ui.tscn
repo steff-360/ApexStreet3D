@@ -1,0 +1,87 @@
+[gd_scene load_steps=2 format=3 uid="uid://garage_ui_scene"]
+
+[ext_resource type="Script" path="res://scripts/garage/garage_ui.gd" id="1_garage_script"]
+
+[node name="GarageUI" type="CanvasLayer"]
+script = ExtResource("1_garage_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = -20.0
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "TALLER DE TUNING"
+
+[node name="PaintLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Pintura"
+
+[node name="PaintOption" type="OptionButton" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="RimLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Color de Rines"
+
+[node name="RimOption" type="OptionButton" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SpoilerLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Alerón"
+
+[node name="SpoilerOption" type="OptionButton" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="EngineLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Motor"
+
+[node name="EngineOption" type="OptionButton" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="NitroLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Sistema Nitro"
+
+[node name="NitroOption" type="OptionButton" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="DriftTiresCheck" type="CheckButton" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Neumáticos de Drift"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SaveButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Guardar y Volver a Conducir (G)"
+
+[connection signal="item_selected" from="Panel/Margin/VBox/PaintOption" to="." method="_on_paint_selected"]
+[connection signal="item_selected" from="Panel/Margin/VBox/RimOption" to="." method="_on_rim_selected"]
+[connection signal="item_selected" from="Panel/Margin/VBox/SpoilerOption" to="." method="_on_spoiler_selected"]
+[connection signal="item_selected" from="Panel/Margin/VBox/EngineOption" to="." method="_on_engine_selected"]
+[connection signal="item_selected" from="Panel/Margin/VBox/NitroOption" to="." method="_on_nitro_selected"]
+[connection signal="toggled" from="Panel/Margin/VBox/DriftTiresCheck" to="." method="_on_drift_tires_toggled"]
+[connection signal="pressed" from="Panel/Margin/VBox/SaveButton" to="." method="_on_save_and_close_pressed"]

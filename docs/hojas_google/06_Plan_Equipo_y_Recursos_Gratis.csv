@@ -1,0 +1,13 @@
+Área,Elemento / Herramienta,Costo,Quién lo usa,Para qué sirve
+Motor de Juego,Godot Engine 4.3+ (Standard - NO .NET),$0,Ambos,"Motor principal del proyecto (descargar en godotengine.org)"
+Modelado 3D,Blender,$0,Persona B (Arte 3D),"Modelar autos, alerones, rines y edificios; exportar en .glb"
+Texturas y Cielos,ambientCG / Poly Haven,$0,Persona B (Arte 3D),"Texturas CC0 gratis de asfalto, metal, concreto y cielos"
+Packs Ciudad / Props,Kenney.nl,$0,Persona B (Arte 3D),"Señales, conos, barreras y edificios modulares gratis para prototipar"
+UI y Tipografías,Figma + Google Fonts (Orbitron / Rajdhani),$0,Persona A (Sistemas/UI),"Diseñar velocímetro, minimapa y menús estilo racing"
+Audio y Efectos,Freesound.org + Audacity,$0,Ambos,"Sonidos CC0 de motor, turbo, derrape y edición de loops"
+Trabajo en Equipo,Git + GitHub / Azure DevOps,$0,Ambos,"Compartir el proyecto sin pisarse (Persona A: scripts/ui; Persona B: world/assets)"
+Gestión de Tareas,Trello o Notion,$0,Ambos,"Lista de tareas semanales para avanzar sin perderse"
+Fase 1 (Completada),Base jugable,"Ya hecha",Ambos,"Auto manejable, taller en vivo, guardado, HUD y 2 zonas con streaming"
+Fase 2 (Siguiente),Carreras y Economía,Pendiente,Persona A + B,"Checkpoints, cronómetro, dinero ($), puntos de drift y compra de piezas"
+Fase 3,Mundo Vivo y Más Autos,Pendiente,Persona A + B,"4 distritos completos, tráfico IA, rivales, minimapa y 5-10 autos de Blender"
+Fase 4,Audio y Multijugador P2P,Pendiente,Persona A,"Sonido dinámico de motor por RPM y multijugador ENet gratis entre amigos"

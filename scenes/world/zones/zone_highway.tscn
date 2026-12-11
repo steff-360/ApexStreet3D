@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://zone_highway_scene"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_road"]
+size = Vector3(36, 1, 300)
+
+[sub_resource type="StandardMaterial3D" id="Mat_highway"]
+albedo_color = Color(0.13, 0.14, 0.16, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_road"]
+material = SubResource("Mat_highway")
+size = Vector3(36, 1, 300)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall"]
+size = Vector3(1.5, 1.8, 300)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.75, 0.75, 0.78, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+material = SubResource("Mat_wall")
+size = Vector3(1.5, 1.8, 300)
+
+[sub_resource type="BoxShape3D" id="BoxShape_jump"]
+size = Vector3(16, 0.6, 16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_jump"]
+albedo_color = Color(0.95, 0.2, 0.4, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_jump"]
+material = SubResource("Mat_jump")
+size = Vector3(16, 0.6, 16)
+
+[node name="ZoneHighway" type="Node3D"]
+
+[node name="HighwayDeck" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 260)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HighwayDeck"]
+shape = SubResource("BoxShape_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HighwayDeck"]
+mesh = SubResource("BoxMesh_road")
+
+[node name="GuardrailLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0.9, 260)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GuardrailLeft"]
+shape = SubResource("BoxShape_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GuardrailLeft"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="GuardrailRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0.9, 260)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GuardrailRight"]
+shape = SubResource("BoxShape_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GuardrailRight"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="HighwayJump" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 1.5, 240)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HighwayJump"]
+shape = SubResource("BoxShape_jump")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HighwayJump"]
+mesh = SubResource("BoxMesh_jump")

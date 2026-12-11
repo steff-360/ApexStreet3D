@@ -1,0 +1,5 @@
+Distrito,Estado,Propósito principal,Elementos clave a incluir,Escena en Godot
+1. Centro Urbano (Downtown),Base creada,Zona inicial / Taller / Drift urbano,"Avenidas anchas, rotondas, estacionamiento en espiral, Taller Principal, edificios con neón",scenes/world/zones/zone_downtown.tscn
+2. Autopista Sur / Costera,Base creada,Velocidad máxima y saltos,"Rectas de varios km, túneles con luces rítmicas, radares de velocidad, rampas",scenes/world/zones/zone_highway.tscn
+3. Puerto Industrial,Por hacer,Circuitos técnicos y gymkhana,"Contenedores de carga, grúas, muelles, curvas cerradas de 90 grados, saltos entre rampas",scenes/world/zones/zone_port.tscn
+4. Montaña (Touge),Por hacer,Batallas de drift y contrarreloj,"Carretera sinuosa en subida/bajada, horquillas cerradas, mirador, barreras de seguridad",scenes/world/zones/zone_mountain.tscn

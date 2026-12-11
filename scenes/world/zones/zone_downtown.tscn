@@ -1,0 +1,108 @@
+[gd_scene load_steps=11 format=3 uid="uid://zone_downtown_scene"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(220, 1, 220)
+
+[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("Mat_asphalt")
+size = Vector3(220, 1, 220)
+
+[sub_resource type="BoxShape3D" id="BoxShape_bldg1"]
+size = Vector3(24, 26, 24)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bldg1"]
+albedo_color = Color(0.22, 0.24, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_bldg1"]
+material = SubResource("Mat_bldg1")
+size = Vector3(24, 26, 24)
+
+[sub_resource type="StandardMaterial3D" id="Mat_neon_cyan"]
+albedo_color = Color(0.1, 0.85, 0.95, 1)
+emission_enabled = true
+emission = Color(0.1, 0.85, 0.95, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_neon_strip"]
+material = SubResource("Mat_neon_cyan")
+size = Vector3(24.4, 0.6, 24.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ramp"]
+size = Vector3(12, 0.6, 14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ramp"]
+albedo_color = Color(0.85, 0.45, 0.1, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+material = SubResource("Mat_ramp")
+size = Vector3(12, 0.6, 14)
+
+[node name="ZoneDowntown" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="BuildingNW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 13, 35)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingNW"]
+shape = SubResource("BoxShape_bldg1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BuildingNW"]
+mesh = SubResource("BoxMesh_bldg1")
+
+[node name="NeonTrim" type="MeshInstance3D" parent="BuildingNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+mesh = SubResource("BoxMesh_neon_strip")
+
+[node name="BuildingNE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 13, 35)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingNE"]
+shape = SubResource("BoxShape_bldg1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BuildingNE"]
+mesh = SubResource("BoxMesh_bldg1")
+
+[node name="NeonTrim" type="MeshInstance3D" parent="BuildingNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+mesh = SubResource("BoxMesh_neon_strip")
+
+[node name="BuildingSW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 13, -45)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingSW"]
+shape = SubResource("BoxShape_bldg1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BuildingSW"]
+mesh = SubResource("BoxMesh_bldg1")
+
+[node name="BuildingSE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 13, -45)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingSE"]
+shape = SubResource("BoxShape_bldg1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BuildingSE"]
+mesh = SubResource("BoxMesh_bldg1")
+
+[node name="StuntRamp" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 22, 1.4, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StuntRamp"]
+shape = SubResource("BoxShape_ramp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StuntRamp"]
+mesh = SubResource("BoxMesh_ramp")

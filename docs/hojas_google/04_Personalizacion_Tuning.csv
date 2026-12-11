@@ -1,0 +1,10 @@
+Categoría,Pieza / Sistema,Estado actual,Opciones / Niveles,Impacto en el juego
+Estética,Pintura de carrocería,Hecho,"6 presets (Rojo, Azul, Negro, Blanco, Amarillo, Morado)",Personalización visual inmediata en vivo
+Estética,Color de Rines,Hecho,"4 presets (Plata, Dorado, Negro, Bronce)",Personalización visual de las 4 ruedas
+Estética,Alerón trasero,Hecho,"Sin alerón, Lip Deportivo, GT Wing",Cambia la silueta trasera del auto
+Estética,Kit de carrocería (Bodykits),Por hacer,"Parachoques delantero/trasero, faldones, capó",Se exportan como mallas separadas desde Blender (.glb)
+Estética,Detalles callejeros,Por hacer,"Neón inferior (underglow), tinte de vidrios, color de humo, camber/altura",Aumenta estilo urbano y recompensa de reputación
+Mecánica,Motor,Hecho,Niveles 1 a 3,"Multiplica la fuerza de aceleración (+25% por nivel)"
+Mecánica,Sistema Nitro,Hecho,Niveles 1 a 3,"Aumenta capacidad de tanque, empuje y velocidad de recarga"
+Mecánica,Neumáticos (Grip / Drift),Hecho,Interruptor Grip vs. Drift,"Ajusta el agarre trasero (wheel_friction_slip) para carreras o derrape"
+Mecánica,Transmisión y Frenos,Por hacer,"Relación corta (aceleración) vs. larga (autopista), frenos deportivos",Permite adaptar el auto a cada distrito
