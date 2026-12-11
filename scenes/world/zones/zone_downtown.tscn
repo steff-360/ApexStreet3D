@@ -1,4 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://zone_downtown_scene"]
+[gd_scene load_steps=12 format=3 uid="uid://zone_downtown_scene"]
+
+[ext_resource type="PackedScene" uid="uid://checkpoint_scene" path="res://scenes/races/checkpoint.tscn" id="1_cp_scene"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_ground"]
 size = Vector3(220, 1, 220)
@@ -106,3 +108,17 @@ shape = SubResource("BoxShape_ramp")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StuntRamp"]
 mesh = SubResource("BoxMesh_ramp")
+
+[node name="RaceCircuit" type="Node3D" parent="."]
+
+[node name="CP0_Start" parent="RaceCircuit" instance=ExtResource("1_cp_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)
+
+[node name="CP1_East" parent="RaceCircuit" instance=ExtResource("1_cp_scene")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 0, 0)
+
+[node name="CP2_South" parent="RaceCircuit" instance=ExtResource("1_cp_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="CP3_West" parent="RaceCircuit" instance=ExtResource("1_cp_scene")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -28, 0, 0)

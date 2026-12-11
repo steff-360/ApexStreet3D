@@ -4,6 +4,8 @@ extends VehicleBody3D
 ## Controlador principal del vehículo con soporte de derrape, nitro y tuning modular.
 
 signal telemetry_updated(speed_kmh: float, nitro_ratio: float)
+signal drift_updated(points: int, is_drifting: bool)
+signal drift_banked(earned_money: int, earned_rep: int)
 
 @export var base_engine_force: float = 280.0
 @export var max_steer_angle: float = 0.46
@@ -31,6 +33,9 @@ var _paint_material: StandardMaterial3D
 var _rim_material: StandardMaterial3D
 var _current_steer: float = 0.0
 var _base_fov: float = 72.0
+var _drift_points: float = 0.0
+var _drift_grace_timer: float = 0.0
+var _is_drifting: bool = false
 
 
 func _ready() -> void:
@@ -122,7 +127,40 @@ func _physics_process(delta: float) -> void:
 	brake = braking
 
 	_update_camera(delta, using_nitro)
+	_update_drift(delta, speed_kmh)
 	telemetry_updated.emit(speed_kmh, nitro_amount / max_nitro)
+
+
+func _update_drift(delta: float, speed_kmh: float) -> void:
+	if is_in_garage:
+		return
+
+	var horiz_vel := Vector3(linear_velocity.x, 0.0, linear_velocity.z)
+	var on_ground := wheel_rl.is_in_contact() or wheel_rr.is_in_contact()
+	var drifting_now := false
+
+	if on_ground and speed_kmh > 22.0 and horiz_vel.length() > 1.0:
+		var forward := Vector3(global_transform.basis.z.x, 0.0, global_transform.basis.z.z).normalized()
+		var vel_dir := horiz_vel.normalized()
+		var slip_angle := forward.angle_to(vel_dir)
+		if slip_angle > deg_to_rad(16.0) and slip_angle < deg_to_rad(115.0):
+			drifting_now = true
+			_drift_points += speed_kmh * slip_angle * 1.4 * delta
+			_drift_grace_timer = 0.85
+
+	if drifting_now:
+		_is_drifting = true
+		drift_updated.emit(int(_drift_points), true)
+	elif _is_drifting:
+		_drift_grace_timer -= delta
+		if _drift_grace_timer <= 0.0:
+			_is_drifting = false
+			if _drift_points >= 25.0:
+				var earned_money := maxi(10, int(_drift_points / 4.0))
+				var earned_rep := maxi(5, int(_drift_points / 8.0))
+				drift_banked.emit(earned_money, earned_rep)
+			_drift_points = 0.0
+			drift_updated.emit(0, false)
 
 
 func _update_camera(delta: float, using_nitro: bool) -> void:

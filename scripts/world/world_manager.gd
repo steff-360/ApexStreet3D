@@ -1,10 +1,11 @@
 class_name WorldManager
 extends Node3D
 
-## Administra el mundo abierto por zonas (World Streaming), el HUD y el Taller.
-## Cargar y descargar zonas por distancia permite crear un mapa gigante sin saturar 8 GB de RAM.
+## Administra el mundo abierto por zonas (World Streaming), el HUD, el Taller y las Carreras.
 
 @export var stream_radius: float = 260.0
+
+var progress: PlayerProgress
 
 var _zones := [
 	{
@@ -25,11 +26,23 @@ var _zones := [
 @onready var zones_container: Node3D = $Zones
 @onready var hud: RacingHUD = $HUD
 @onready var garage_ui: GarageUI = $GarageUI
+@onready var race_manager: RaceManager = $RaceManager
 
 
 func _ready() -> void:
+	progress = PlayerProgress.load_or_create()
+	hud.update_progress(progress.money, progress.reputation)
+	hud.update_race_idle()
+
 	player_car.telemetry_updated.connect(hud.update_telemetry)
+	player_car.drift_updated.connect(hud.update_drift)
+	player_car.drift_banked.connect(_on_drift_banked)
 	garage_ui.garage_closed.connect(_on_garage_closed)
+
+	race_manager.race_started.connect(_on_race_started)
+	race_manager.race_updated.connect(hud.update_race_active)
+	race_manager.race_finished.connect(_on_race_finished)
+
 	_update_world_streaming()
 
 
@@ -52,6 +65,27 @@ func _on_garage_closed() -> void:
 	player_car.is_in_garage = false
 
 
+func _on_drift_banked(earned_money: int, earned_rep: int) -> void:
+	progress.money += earned_money
+	progress.reputation += earned_rep
+	progress.save_to_disk()
+	hud.update_progress(progress.money, progress.reputation)
+	hud.show_banner("DRIFT +$%d  |  +%d REP" % [earned_money, earned_rep], 2.0)
+
+
+func _on_race_started(_total_laps: int) -> void:
+	hud.show_banner("¡CARRERA INICIADA!", 1.8)
+
+
+func _on_race_finished(elapsed_time: float, reward_money: int, reward_rep: int) -> void:
+	progress.money += reward_money
+	progress.reputation += reward_rep
+	progress.save_to_disk()
+	hud.update_progress(progress.money, progress.reputation)
+	hud.update_race_idle()
+	hud.show_banner("¡META! %.1fs  |  +$%d  +%d REP" % [elapsed_time, reward_money, reward_rep], 3.5)
+
+
 func _update_world_streaming() -> void:
 	var car_pos := player_car.global_position
 	var closest_zone_name := "Mundo Abierto"
@@ -69,8 +103,21 @@ func _update_world_streaming() -> void:
 				var inst := packed.instantiate()
 				zones_container.add_child(inst)
 				zone["instance"] = inst
+				_setup_zone_races(inst)
 		elif dist > stream_radius + 45.0 and zone["instance"] != null:
 			zone["instance"].queue_free()
 			zone["instance"] = null
 
 	hud.set_zone_name(closest_zone_name)
+
+
+func _setup_zone_races(zone_node: Node) -> void:
+	var circuit := zone_node.get_node_or_null("RaceCircuit")
+	if not circuit:
+		return
+	var cps: Array[RaceCheckpoint] = []
+	for child in circuit.get_children():
+		if child is RaceCheckpoint:
+			cps.append(child)
+	if cps.size() > 1:
+		race_manager.setup_checkpoints(cps)

@@ -30,7 +30,39 @@ text = "Zona: Centro Urbano"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 0.8)
 theme_override_font_sizes/font_size = 13
-text = "WASD: Conducir | Espacio: Derrape | Shift: Nitro | G: Taller | R: Reiniciar auto"
+text = "WASD: Conducir | Espacio: Derrape | Shift: Nitro | G: Taller | R: Reiniciar"
+
+[node name="TopRight" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/TopRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.95, 0.55, 1)
+theme_override_font_sizes/font_size = 22
+text = "$500  |  0 REP"
+horizontal_alignment = 2
+
+[node name="RaceLabel" type="Label" parent="MarginContainer/TopRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Circuito Neón: Cruza el arco cian para iniciar"
+horizontal_alignment = 2
+
+[node name="CenterTop" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="DriftLabel" type="Label" parent="MarginContainer/CenterTop"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "DRIFT: +0 pts"
+horizontal_alignment = 1
 
 [node name="BottomRight" type="PanelContainer" parent="MarginContainer"]
 layout_mode = 2

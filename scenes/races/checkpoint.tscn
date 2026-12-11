@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://checkpoint_scene"]
+
+[ext_resource type="Script" path="res://scripts/races/checkpoint.gd" id="1_cp_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_cp"]
+size = Vector3(14, 6, 4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_neon_cp"]
+albedo_color = Color(0.1, 0.95, 1.0, 1)
+emission_enabled = true
+emission = Color(0.1, 0.95, 1.0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+material = SubResource("Mat_neon_cp")
+size = Vector3(0.5, 5.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+material = SubResource("Mat_neon_cp")
+size = Vector3(14.5, 0.5, 0.5)
+
+[node name="RaceCheckpoint" type="Area3D"]
+script = ExtResource("1_cp_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape_cp")
+
+[node name="VisualRing" type="Node3D" parent="."]
+
+[node name="PillarL" type="MeshInstance3D" parent="VisualRing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.75, 0)
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="PillarR" type="MeshInstance3D" parent="VisualRing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.75, 0)
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="TopBar" type="MeshInstance3D" parent="VisualRing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("BoxMesh_top")
