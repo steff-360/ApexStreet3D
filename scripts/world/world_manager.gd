@@ -25,6 +25,12 @@ var _zones := [
 		"scene_path": "res://scenes/world/zones/zone_port.tscn",
 		"center": Vector3(-220, 0, 0),
 		"instance": null
+	},
+	{
+		"name": "Montaña (Touge)",
+		"scene_path": "res://scenes/world/zones/zone_mountain.tscn",
+		"center": Vector3(220, 0, 0),
+		"instance": null
 	}
 ]
 
@@ -58,6 +64,7 @@ func _process(_delta: float) -> void:
 		_toggle_garage()
 
 	_update_world_streaming()
+	hud.update_minimap(player_car.global_position, player_car.global_rotation.y)
 
 
 func _toggle_garage() -> void:

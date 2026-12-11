@@ -1,0 +1,104 @@
+[gd_scene load_steps=11 format=3 uid="uid://zone_mountain_scene"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_base"]
+size = Vector3(220, 1, 220)
+
+[sub_resource type="StandardMaterial3D" id="Mat_mountain_road"]
+albedo_color = Color(0.14, 0.15, 0.18, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = SubResource("Mat_mountain_road")
+size = Vector3(220, 1, 220)
+
+[sub_resource type="BoxShape3D" id="BoxShape_slope"]
+size = Vector3(24, 1, 70)
+
+[sub_resource type="StandardMaterial3D" id="Mat_touge_ramp"]
+albedo_color = Color(0.2, 0.22, 0.28, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_slope"]
+material = SubResource("Mat_touge_ramp")
+size = Vector3(24, 1, 70)
+
+[sub_resource type="BoxShape3D" id="BoxShape_rock"]
+size = Vector3(28, 22, 28)
+
+[sub_resource type="StandardMaterial3D" id="Mat_rock"]
+albedo_color = Color(0.18, 0.16, 0.24, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_rock"]
+material = SubResource("Mat_rock")
+size = Vector3(28, 22, 28)
+
+[sub_resource type="StandardMaterial3D" id="Mat_amber_neon"]
+albedo_color = Color(1.0, 0.65, 0.1, 1)
+emission_enabled = true
+emission = Color(1.0, 0.65, 0.1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_guard_strip"]
+material = SubResource("Mat_amber_neon")
+size = Vector3(24.4, 0.4, 0.4)
+
+[node name="ZoneMountain" type="Node3D"]
+
+[node name="MountainFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MountainFloor"]
+shape = SubResource("BoxShape_base")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MountainFloor"]
+mesh = SubResource("BoxMesh_base")
+
+[node name="TougeSlopeUp" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0.258819, 0.965926, 0, 0.965926, -0.258819, -1, 0, 0, 175, 8.5, -25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TougeSlopeUp"]
+shape = SubResource("BoxShape_slope")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TougeSlopeUp"]
+mesh = SubResource("BoxMesh_slope")
+
+[node name="TougePlateau" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240, 17.5, -25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TougePlateau"]
+shape = SubResource("BoxShape_slope")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TougePlateau"]
+mesh = SubResource("BoxMesh_slope")
+
+[node name="ApexMarker" type="MeshInstance3D" parent="TougePlateau"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("BoxMesh_guard_strip")
+
+[node name="TougeSlopeDown" type="StaticBody3D" parent="."]
+transform = Transform3D(0, -0.258819, 0.965926, 0, 0.965926, 0.258819, -1, 0, 0, 200, 8.5, 25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TougeSlopeDown"]
+shape = SubResource("BoxShape_slope")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TougeSlopeDown"]
+mesh = SubResource("BoxMesh_slope")
+
+[node name="PeakNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215, 11, -75)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PeakNorth"]
+shape = SubResource("BoxShape_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PeakNorth"]
+mesh = SubResource("BoxMesh_rock")
+
+[node name="PeakSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 265, 11, 70)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PeakSouth"]
+shape = SubResource("BoxShape_rock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PeakSouth"]
+mesh = SubResource("BoxMesh_rock")

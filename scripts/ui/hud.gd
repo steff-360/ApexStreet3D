@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var money_label: Label = $MarginContainer/TopRight/MoneyLabel
 @onready var race_label: Label = $MarginContainer/TopRight/RaceLabel
 @onready var drift_label: Label = $MarginContainer/CenterTop/DriftLabel
+@onready var minimap: MinimapUI = $MarginContainer/BottomLeft/Minimap
 
 var _banner_timer: float = 0.0
 
@@ -54,3 +55,8 @@ func update_race_active(lap: int, total_laps: int, elapsed: float, cp: int, tota
 	var mins := int(elapsed) / 60
 	var secs := fmod(elapsed, 60.0)
 	race_label.text = "Vuelta %d/%d  |  %02d:%04.1f  |  CP %d/%d" % [lap, total_laps, mins, secs, cp, total_cp]
+
+
+func update_minimap(world_pos: Vector3, yaw: float) -> void:
+	if minimap:
+		minimap.update_player(world_pos, yaw)
