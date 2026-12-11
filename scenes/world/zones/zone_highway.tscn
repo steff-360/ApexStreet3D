@@ -1,4 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://zone_highway_scene"]
+[gd_scene load_steps=10 format=3 uid="uid://zone_highway_scene"]
+
+[ext_resource type="PackedScene" uid="uid://speed_trap_scene" path="res://scenes/races/speed_trap.tscn" id="1_speed_trap"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_road"]
 size = Vector3(36, 1, 300)
@@ -70,3 +72,6 @@ shape = SubResource("BoxShape_jump")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="HighwayJump"]
 mesh = SubResource("BoxMesh_jump")
+
+[node name="SpeedTrap" parent="." instance=ExtResource("1_speed_trap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 320)

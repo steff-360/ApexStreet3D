@@ -10,7 +10,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 340.0
+offset_right = 350.0
 offset_bottom = -20.0
 grow_vertical = 2
 
@@ -23,12 +23,18 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Panel/Margin/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "TALLER DE TUNING"
+
+[node name="BalanceLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.95, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+text = "Saldo: $500  |  0 REP"
 
 [node name="PaintLabel" type="Label" parent="Panel/Margin/VBox"]
 layout_mode = 2
@@ -67,7 +73,20 @@ layout_mode = 2
 
 [node name="DriftTiresCheck" type="CheckButton" parent="Panel/Margin/VBox"]
 layout_mode = 2
-text = "Neumáticos de Drift"
+text = "Neumáticos de Drift ($200)"
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+text = "Pieza desbloqueada y lista."
+autowrap_mode = 2
+
+[node name="BuyButton" type="Button" parent="Panel/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Comprar Mejora ($250)"
 
 [node name="Spacer" type="Control" parent="Panel/Margin/VBox"]
 layout_mode = 2
@@ -84,4 +103,5 @@ text = "Guardar y Volver a Conducir (G)"
 [connection signal="item_selected" from="Panel/Margin/VBox/EngineOption" to="." method="_on_engine_selected"]
 [connection signal="item_selected" from="Panel/Margin/VBox/NitroOption" to="." method="_on_nitro_selected"]
 [connection signal="toggled" from="Panel/Margin/VBox/DriftTiresCheck" to="." method="_on_drift_tires_toggled"]
+[connection signal="pressed" from="Panel/Margin/VBox/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="Panel/Margin/VBox/SaveButton" to="." method="_on_save_and_close_pressed"]

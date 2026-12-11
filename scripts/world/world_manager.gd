@@ -19,6 +19,12 @@ var _zones := [
 		"scene_path": "res://scenes/world/zones/zone_highway.tscn",
 		"center": Vector3(0, 0, 260),
 		"instance": null
+	},
+	{
+		"name": "Puerto Industrial",
+		"scene_path": "res://scenes/world/zones/zone_port.tscn",
+		"center": Vector3(-220, 0, 0),
+		"instance": null
 	}
 ]
 
@@ -38,6 +44,7 @@ func _ready() -> void:
 	player_car.drift_updated.connect(hud.update_drift)
 	player_car.drift_banked.connect(_on_drift_banked)
 	garage_ui.garage_closed.connect(_on_garage_closed)
+	garage_ui.progress_changed.connect(hud.update_progress)
 
 	race_manager.race_started.connect(_on_race_started)
 	race_manager.race_updated.connect(hud.update_race_active)
@@ -58,7 +65,7 @@ func _toggle_garage() -> void:
 		garage_ui._on_save_and_close_pressed()
 	else:
 		player_car.is_in_garage = true
-		garage_ui.open_for_car(player_car)
+		garage_ui.open_for_car(player_car, progress)
 
 
 func _on_garage_closed() -> void:
@@ -112,6 +119,10 @@ func _update_world_streaming() -> void:
 
 
 func _setup_zone_races(zone_node: Node) -> void:
+	var speed_trap := zone_node.get_node_or_null("SpeedTrap") as SpeedTrap
+	if speed_trap and not speed_trap.speed_recorded.is_connected(_on_speed_trap_recorded):
+		speed_trap.speed_recorded.connect(_on_speed_trap_recorded)
+
 	var circuit := zone_node.get_node_or_null("RaceCircuit")
 	if not circuit:
 		return
@@ -121,3 +132,12 @@ func _setup_zone_races(zone_node: Node) -> void:
 			cps.append(child)
 	if cps.size() > 1:
 		race_manager.setup_checkpoints(cps)
+
+
+func _on_speed_trap_recorded(speed_kmh: float, is_record: bool, reward_money: int) -> void:
+	progress.money += reward_money
+	progress.reputation += 40
+	progress.save_to_disk()
+	hud.update_progress(progress.money, progress.reputation)
+	var tag := "¡NUEVO RÉCORD!" if is_record else "RADAR"
+	hud.show_banner("%s %d km/h  |  +$%d" % [tag, int(round(speed_kmh)), reward_money], 2.8)

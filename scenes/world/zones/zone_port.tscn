@@ -1,0 +1,89 @@
+[gd_scene load_steps=11 format=3 uid="uid://zone_port_scene"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_dock"]
+size = Vector3(220, 1, 220)
+
+[sub_resource type="StandardMaterial3D" id="Mat_concrete"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_dock"]
+material = SubResource("Mat_concrete")
+size = Vector3(220, 1, 220)
+
+[sub_resource type="BoxShape3D" id="BoxShape_container"]
+size = Vector3(12, 5.5, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_container_red"]
+albedo_color = Color(0.68, 0.18, 0.14, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_container_red"]
+material = SubResource("Mat_container_red")
+size = Vector3(12, 5.5, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_container_blue"]
+albedo_color = Color(0.14, 0.34, 0.62, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_container_blue"]
+material = SubResource("Mat_container_blue")
+size = Vector3(12, 5.5, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_dock_ramp"]
+size = Vector3(14, 0.6, 16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ramp_yellow"]
+albedo_color = Color(0.95, 0.75, 0.12, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="BoxMesh_dock_ramp"]
+material = SubResource("Mat_ramp_yellow")
+size = Vector3(14, 0.6, 16)
+
+[node name="ZonePort" type="Node3D"]
+
+[node name="DockFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DockFloor"]
+shape = SubResource("BoxShape_dock")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DockFloor"]
+mesh = SubResource("BoxMesh_dock")
+
+[node name="ContainerA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185, 2.75, 25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContainerA"]
+shape = SubResource("BoxShape_container")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ContainerA"]
+mesh = SubResource("BoxMesh_container_red")
+
+[node name="ContainerB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230, 2.75, -30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContainerB"]
+shape = SubResource("BoxShape_container")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ContainerB"]
+mesh = SubResource("BoxMesh_container_blue")
+
+[node name="ContainerC" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -255, 2.75, 18)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContainerC"]
+shape = SubResource("BoxShape_container")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ContainerC"]
+mesh = SubResource("BoxMesh_container_red")
+
+[node name="PortJump" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, -210, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PortJump"]
+shape = SubResource("BoxShape_dock_ramp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PortJump"]
+mesh = SubResource("BoxMesh_dock_ramp")
