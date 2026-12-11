@@ -1,0 +1,105 @@
+[gd_scene load_steps=10 format=3 uid="uid://ai_racer_scene"]
+
+[ext_resource type="Script" path="res://scripts/car/ai_racer.gd" id="1_ai_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_ai"]
+size = Vector3(1.9, 0.75, 4.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ai_chassis"]
+size = Vector3(1.9, 0.65, 4.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ai_cabin"]
+albedo_color = Color(0.08, 0.1, 0.14, 1)
+metallic = 0.7
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_ai_cabin"]
+material = SubResource("Mat_ai_cabin")
+size = Vector3(1.55, 0.55, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ai_tire"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ai_tire"]
+material = SubResource("Mat_ai_tire")
+top_radius = 0.38
+bottom_radius = 0.38
+height = 0.26
+radial_segments = 16
+
+[node name="AIRacer" type="VehicleBody3D"]
+mass = 1200.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.25, 0)
+script = ExtResource("1_ai_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape_ai")
+
+[node name="ChassisMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("BoxMesh_ai_chassis")
+
+[node name="CabinMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.15)
+mesh = SubResource("BoxMesh_ai_cabin")
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.25, 1.38)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.38
+wheel_rest_length = 0.22
+wheel_friction_slip = 2.8
+suspension_stiffness = 38.0
+damping_compression = 0.85
+damping_relaxation = 0.88
+
+[node name="Tire" type="MeshInstance3D" parent="WheelFL"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ai_tire")
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.25, 1.38)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.38
+wheel_rest_length = 0.22
+wheel_friction_slip = 2.8
+suspension_stiffness = 38.0
+damping_compression = 0.85
+damping_relaxation = 0.88
+
+[node name="Tire" type="MeshInstance3D" parent="WheelFR"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ai_tire")
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.25, -1.38)
+use_as_traction = true
+wheel_radius = 0.38
+wheel_rest_length = 0.22
+wheel_friction_slip = 2.6
+suspension_stiffness = 38.0
+damping_compression = 0.85
+damping_relaxation = 0.88
+
+[node name="Tire" type="MeshInstance3D" parent="WheelRL"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ai_tire")
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.25, -1.38)
+use_as_traction = true
+wheel_radius = 0.38
+wheel_rest_length = 0.22
+wheel_friction_slip = 2.6
+suspension_stiffness = 38.0
+damping_compression = 0.85
+damping_relaxation = 0.88
+
+[node name="Tire" type="MeshInstance3D" parent="WheelRR"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ai_tire")

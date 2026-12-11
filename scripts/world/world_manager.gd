@@ -91,13 +91,13 @@ func _on_race_started(_total_laps: int) -> void:
 	hud.show_banner("¡CARRERA INICIADA!", 1.8)
 
 
-func _on_race_finished(elapsed_time: float, reward_money: int, reward_rep: int) -> void:
+func _on_race_finished(elapsed_time: float, place: int, reward_money: int, reward_rep: int) -> void:
 	progress.money += reward_money
 	progress.reputation += reward_rep
 	progress.save_to_disk()
 	hud.update_progress(progress.money, progress.reputation)
 	hud.update_race_idle()
-	hud.show_banner("¡META! %.1fs  |  +$%d  +%d REP" % [elapsed_time, reward_money, reward_rep], 3.5)
+	hud.show_banner("¡%dº LUGAR! %.1fs  |  +$%d  +%d REP" % [place, elapsed_time, reward_money, reward_rep], 3.8)
 
 
 func _update_world_streaming() -> void:
